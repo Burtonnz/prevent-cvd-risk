@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PREVENT 心血管风险评估</title>
+    <link rel="stylesheet" href="/styles.css?v=20260524c" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-copy">
+        <p class="eyebrow">美国心脏协会 PREVENT</p>
+        <h1>PREVENT 心血管相关疾病风险评估</h1>
+        <p class="clinical-note">
+          PREVENT 是美国心脏协会发布的新一代心血管疾病风险预测模型，用于估算未来 10 年与 30 年 CVD、ASCVD 及心力衰竭的首发风险。适用于 30-79 岁、无既往冠心病/卒中/心力衰竭者，结果用于临床沟通和风险管理辅助。
+        </p>
+        <div class="hero-points" aria-label="核心评估内容">
+          <span>10 年 / 30 年</span>
+          <span>CVD / ASCVD / HF</span>
+          <span>AHA PREVENT</span>
+        </div>
+      </div>
+      <svg class="signal-map" viewBox="0 0 520 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#11a8a5" />
+            <stop offset="55%" stop-color="#2b6cb0" />
+            <stop offset="100%" stop-color="#e36d5a" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M8 126 C62 126 65 126 93 126 L112 126 L128 85 L151 168 L176 55 L200 126 L239 126 C268 126 287 94 315 94 C352 94 359 151 392 151 C423 151 431 126 512 126"
+          fill="none"
+          stroke="url(#signal)"
+          stroke-width="9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <g fill="#ffffff" stroke="#12343b" stroke-width="4">
+          <circle cx="128" cy="85" r="8" />
+          <circle cx="200" cy="126" r="8" />
+          <circle cx="315" cy="94" r="8" />
+          <circle cx="392" cy="151" r="8" />
+        </g>
+        <g stroke="#a6c9c7" stroke-width="2" opacity="0.65">
+          <path d="M64 38 H180" />
+          <path d="M330 36 H472" />
+          <path d="M72 204 H218" />
+          <path d="M350 204 H486" />
+        </g>
+      </svg>
+    </header>
+
+    <main class="layout">
+      <form class="panel input-panel" id="risk-form">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Risk Inputs</p>
+            <h2>PREVENT 指标录入</h2>
+          </div>
+          <button type="button" class="ghost-button" id="demo-button">填入演示值</button>
+        </div>
+
+        <section class="form-section" aria-labelledby="section-profile">
+          <h3 id="section-profile">基础信息</h3>
+          <div class="field-grid">
+            <label class="field">
+              <span>年龄</span>
+              <input name="age" type="number" min="30" max="79" step="1" placeholder="30-79" required />
+            </label>
+
+            <fieldset class="segmented-field">
+              <legend>出生登记性别</legend>
+              <label>
+                <input type="radio" name="sex" value="female" required />
+                <span>女性</span>
+              </label>
+              <label>
+                <input type="radio" name="sex" value="male" required />
+                <span>男性</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <label class="checkbox-row">
+            <input name="priorCvd" type="checkbox" />
+            <span>有既往冠心病、卒中或心力衰竭病史</span>
+          </label>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-measures">
+          <div class="section-title-row">
+            <h3 id="section-measures">体征与实验室</h3>
+            <label class="unit-select">
+              <span>血脂单位</span>
+              <select name="lipidUnit">
+                <option value="mmolL" selected>mmol/L</option>
+                <option value="mgdl">mg/dL</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>总胆固醇 TC</span>
+              <input name="totalCholesterol" type="number" min="0" step="0.01" placeholder="5.2" required />
+            </label>
+            <label class="field">
+              <span>HDL-C</span>
+              <input name="hdlCholesterol" type="number" min="0" step="0.01" placeholder="1.3" required />
+            </label>
+            <label class="field">
+              <span>收缩压 SBP</span>
+              <input name="systolicBp" type="number" min="60" max="260" step="1" placeholder="mmHg" required />
+            </label>
+            <label class="field">
+              <span>BMI</span>
+              <input name="bmi" id="bmi" type="number" min="10" max="60" step="0.1" placeholder="kg/m²" required />
+            </label>
+            <label class="field">
+              <span>eGFR</span>
+              <input name="egfr" type="number" min="1" max="200" step="0.1" placeholder="mL/min/1.73m²" required />
+            </label>
+          </div>
+
+          <div class="bmi-tools" aria-label="BMI 快算">
+            <label class="field compact-field">
+              <span>身高 cm</span>
+              <input id="height-cm" type="number" min="80" max="230" step="0.1" />
+            </label>
+            <label class="field compact-field">
+              <span>体重 kg</span>
+              <input id="weight-kg" type="number" min="20" max="220" step="0.1" />
+            </label>
+            <button type="button" class="secondary-button" id="bmi-button">计算 BMI</button>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-history">
+          <h3 id="section-history">病史与用药</h3>
+          <div class="switch-grid">
+            <label class="switch-row">
+              <input name="hasDiabetes" type="checkbox" />
+              <span>糖尿病</span>
+            </label>
+            <label class="switch-row">
+              <input name="currentSmoker" type="checkbox" />
+              <span>当前吸烟</span>
+            </label>
+            <label class="switch-row">
+              <input name="onHypertensionMeds" type="checkbox" />
+              <span>正在使用降压药</span>
+            </label>
+            <label class="switch-row">
+              <input name="onStatin" type="checkbox" />
+              <span>正在使用他汀/降脂药</span>
+            </label>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="submit" class="primary-button">计算风险</button>
+          <button type="reset" class="ghost-button">清空</button>
+        </div>
+      </form>
+
+      <section class="results-area" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">Risk Output</p>
+            <h2 id="results-title">10 年与 30 年风险</h2>
+          </div>
+          <div class="stats-strip" aria-live="polite">
+            <span>累计使用人数 <strong id="visitor-count">-</strong></span>
+            <span>累计计算 <strong id="calc-count">-</strong></span>
+          </div>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <strong>等待录入</strong>
+          <span>CVD、ASCVD、Heart failure 风险将在这里生成。</span>
+        </div>
+
+        <div class="risk-grid" id="risk-grid" hidden></div>
+
+        <div class="warning-box" id="warning-box" hidden></div>
+
+        <aside class="source-box">
+          <h3>模型说明</h3>
+          <p>
+            采用 AHA PREVENT 1.0.0 base model，变量包括年龄、出生登记性别、血脂、收缩压、BMI、eGFR、糖尿病、吸烟、降压药和降脂药。
+          </p>
+          <p>
+            结果用于健康风险沟通、随访管理和医学辅助评估，不替代医生诊断或个体化治疗决策。
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js?v=20260524b" defer></script>
+  </body>
+</html>

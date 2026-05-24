@@ -1,0 +1,5 @@
+node_modules/
+data/stats.json
+*.log
+cloudflared.exe
+.DS_Store
